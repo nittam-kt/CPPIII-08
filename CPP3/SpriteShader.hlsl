@@ -1,23 +1,48 @@
-// 頂点シェーダーから出力するデータ
-struct VSOutput
+// ----------------------------------------------------------
+// 頂点
+// ----------------------------------------------------------
+cbuffer ConstantBuffer : register(b0)
 {
-    float4 Pos : SV_Position; // 頂点の座標(射影座標系)
+    row_major float4x4 world;
+    row_major float4x4 view;
+    row_major float4x4 projection;
 };
+
+// 頂点シェーダーへ入力するデータ
+struct VSInput
+{
+    float3 pos : POSITION;
+    float4 color : COLOR0;
+};
+
+// 頂点シェーダーから出力し、ピクセルシェーダに入力するデータ
+struct PSInput
+{
+    float4 pos : SV_POSITION; // 頂点の座標(射影座標系)
+    float4 color : COLOR0;
+};
+
  
 // ----------------------------------------------------------
 // 頂点シェーダー
 // ----------------------------------------------------------
-VSOutput VS(float4 pos : POSITION)
+PSInput VS(VSInput vin)
 {
-    VSOutput Out;
-    Out.Pos = pos;
+    PSInput Out;
+    float4 p = float4(vin.pos.xyz, 1);
+    p = mul(p, world);
+    p = mul(p, view);
+    p = mul(p, projection);
+    Out.pos = p;
+    Out.color = vin.color;
     return Out;
 }
  
+
 // ----------------------------------------------------------
 // ピクセルシェーダー
 // ----------------------------------------------------------
-float4 PS(VSOutput In) : SV_Target0
+float4 PS(PSInput In) : SV_Target0
 {
-    return float4(0, 1, 0, 1);
+    return In.color;
 }

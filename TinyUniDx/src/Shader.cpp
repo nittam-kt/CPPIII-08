@@ -1,4 +1,4 @@
-#include "Shader.h"
+ï»¿#include "Shader.h"
 
 #include <vector>
 #include <d3d11.h>
@@ -11,46 +11,47 @@ using namespace UniDx;
 
 bool Shader::Compile(const wchar_t* filePath)
 {
-	// ’¸“_ƒVƒF[ƒ_[‚ğ“Ç‚İ‚İ•ƒRƒ“ƒpƒCƒ‹
+	// é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‚’èª­ã¿è¾¼ã¿&ã‚³ãƒ³ãƒ‘ã‚¤ãƒ«
 	ComPtr<ID3DBlob> compiledVS;
 	if (FAILED(D3DCompileFromFile(filePath, nullptr, nullptr, "VS", "vs_5_0", 0, 0, &compiledVS, nullptr)))
 	{
-		OutputDebugStringW(L"’¸“_ƒVƒF[ƒ_[‚ÌƒRƒ“ƒpƒCƒ‹ƒGƒ‰[");
+		OutputDebugStringW(L"é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ã‚³ãƒ³ãƒ‘ã‚¤ãƒ«ã‚¨ãƒ©ãƒ¼");
 		return false;
 	}
-	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_[‚ğ“Ç‚İ‚İ•ƒRƒ“ƒpƒCƒ‹
+	// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‚’èª­ã¿è¾¼ã¿&ã‚³ãƒ³ãƒ‘ã‚¤ãƒ«
 	ComPtr<ID3DBlob> compiledPS;
 	if (FAILED(D3DCompileFromFile(filePath, nullptr, nullptr, "PS", "ps_5_0", 0, 0, &compiledPS, nullptr)))
 	{
-		OutputDebugStringW(L"ƒsƒNƒZƒ‹ƒVƒF[ƒ_[ƒVƒF[ƒ_[‚ÌƒRƒ“ƒpƒCƒ‹ƒGƒ‰[");
+		OutputDebugStringW(L"ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ã‚³ãƒ³ãƒ‘ã‚¤ãƒ«ã‚¨ãƒ©ãƒ¼");
 		return false;
 	}
 
-	// ’¸“_ƒVƒF[ƒ_[ì¬
+	// é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ä½œæˆ
 	if (FAILED(D3DManager::getInstance()->GetDevice()->CreateVertexShader(compiledVS->GetBufferPointer(), compiledVS->GetBufferSize(), nullptr, &m_vertex)))
 	{
-		OutputDebugStringW(L"’¸“_ƒVƒF[ƒ_[‚Ìì¬ƒGƒ‰[");
+		OutputDebugStringW(L"é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ä½œæˆã‚¨ãƒ©ãƒ¼");
 		return false;
 	}
-	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_[ì¬
+	// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ä½œæˆ
 	if (FAILED(D3DManager::getInstance()->GetDevice()->CreatePixelShader(compiledPS->GetBufferPointer(), compiledPS->GetBufferSize(), nullptr, &m_pixel)))
 	{
-		OutputDebugStringW(L"ƒsƒNƒZƒ‹ƒVƒF[ƒ_[‚Ìì¬ƒGƒ‰[");
+		OutputDebugStringW(L"ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ä½œæˆã‚¨ãƒ©ãƒ¼");
 		return false;
 	}
 
-	// ‚P’¸“_‚ÌÚ×‚Èî•ñ
+	// ï¼‘é ‚ç‚¹ã®è©³ç´°ãªæƒ…å ±
 	std::vector<D3D11_INPUT_ELEMENT_DESC> layout = {
 		{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT,		0,  0, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+		{ "COLOR",    0, DXGI_FORMAT_R32G32B32A32_FLOAT,	0, 12, D3D11_INPUT_PER_VERTEX_DATA, 0 },
 	};
 
-	// ’¸“_ƒCƒ“ƒvƒbƒgƒŒƒCƒAƒEƒgì¬
+	// é ‚ç‚¹ã‚¤ãƒ³ãƒ—ãƒƒãƒˆãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆä½œæˆ
 	if (FAILED(D3DManager::getInstance()->GetDevice()->CreateInputLayout(&layout[0], UINT(layout.size()), compiledVS->GetBufferPointer(), compiledVS->GetBufferSize(), &m_inputLayout)))
 	{
-		OutputDebugStringW(L"’¸“_ƒCƒ“ƒvƒbƒgƒŒƒCƒAƒEƒg‚Ìì¬ƒGƒ‰[");
+		OutputDebugStringW(L"é ‚ç‚¹ã‚¤ãƒ³ãƒ—ãƒƒãƒˆãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆã®ä½œæˆã‚¨ãƒ©ãƒ¼");
 		return false;
 	}
-	OutputDebugStringW(L"¬Œ÷");
+	OutputDebugStringW(L"æˆåŠŸ");
 
 	return true;
 }

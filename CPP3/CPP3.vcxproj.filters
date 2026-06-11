@@ -105,6 +105,9 @@
     <ClInclude Include="..\external\DirectXTK\Inc\XboxDDSTextureLoader.h">
       <Filter>DirectXTK</Filter>
     </ClInclude>
+    <ClInclude Include="PlayerLoop.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CPP3.cpp">
@@ -118,6 +121,9 @@
     </ClCompile>
     <ClCompile Include="..\TinyUniDx\src\Shader.cpp">
       <Filter>TinyUniDx</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerLoop.cpp">
+      <Filter>ソース ファイル</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
